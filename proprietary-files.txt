@@ -1,0 +1,12 @@
+# Unpinned blobs from pyxis-user 11 RKQ1.200826.002 V12.5.3.0.RFCEUXM release-keys
+
+# Firmware - GPU zap shader
+vendor/firmware/a615_zap.elf:odm/firmware/qcom/sdm710/pyxis/a615_zap.mbn
+
+# Firmware - IPA, squashed by firmware/Android.bp
+vendor/firmware/ipa_fws.b00;EXTRACT_ONLY
+vendor/firmware/ipa_fws.b01;EXTRACT_ONLY
+vendor/firmware/ipa_fws.b02;EXTRACT_ONLY
+vendor/firmware/ipa_fws.b03;EXTRACT_ONLY
+vendor/firmware/ipa_fws.b04;EXTRACT_ONLY
+vendor/firmware/ipa_fws.mdt;EXTRACT_ONLY

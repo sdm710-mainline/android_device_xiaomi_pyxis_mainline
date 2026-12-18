@@ -78,7 +78,7 @@ genrule {
     name: "gen_firmware_pyxis_ipa_fws.mbn",
     tools: ["pil-squasher"],
     out: ["ipa_fws.mbn"],
-    cmd: "$(location pil-squasher) $(out) ../../../../../vendor/xiaomi/sdm710-common/proprietary/vendor/firmware/ipa_fws.mdt",
+    cmd: "$(location pil-squasher) $(out) ../../../../../vendor/xiaomi/pyxis_mainline/proprietary/vendor/firmware/ipa_fws.mdt",
 }
 
 prebuilt_firmware {

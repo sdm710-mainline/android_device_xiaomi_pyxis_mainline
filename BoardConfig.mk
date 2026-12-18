@@ -24,3 +24,6 @@ TARGET_OTA_ASSERT_DEVICE := pyxis_mainline,pyxis,vela
 
 # Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 134217728
+
+# Inherit from the proprietary version
+include vendor/xiaomi/pyxis_mainline/BoardConfigVendor.mk
