@@ -74,6 +74,271 @@ install_symlink {
     symlink_target: "/vendor/firmware_mnt/image/venus.b04",
 }
 
+// Modem: the MBA, the split modem image, and the files the modem fetches
+// next to them through tqftpserv (WLAN firmware, MCFG). modem.mbn points to
+// modem.mdt, and the kernel requests the segments as modem.bNN. modem.mdt
+// has 30 program headers; segments without data (b13, b19) have no file and
+// are never requested.
+/*
+```bash
+clear
+for i in mba.mbn modem.b{00..29} modem_pr wlanmdsp.mbn; do
+echo "install_symlink {
+    name: \"symlink_firmware_pyxis_${i}\",
+    device_specific: true,
+    installed_location: \"firmware/qcom/sdm710/pyxis/${i}\",
+    symlink_target: \"/vendor/firmware_mnt/image/${i}\",
+}
+"
+done
+```
+
+```bash
+clear
+for i in mba.mbn modem.mbn modem.b{00..29} modem_pr wlanmdsp.mbn; do
+echo "        \"symlink_firmware_pyxis_${i}\","
+done
+```
+*/
+
+install_symlink {
+    name: "symlink_firmware_pyxis_mba.mbn",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/mba.mbn",
+    symlink_target: "/vendor/firmware_mnt/image/mba.mbn",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.mbn",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.mbn",
+    symlink_target: "/vendor/firmware_mnt/image/modem.mdt",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b00",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b00",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b00",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b01",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b01",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b01",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b02",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b02",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b02",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b03",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b03",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b03",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b04",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b04",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b04",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b05",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b05",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b05",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b06",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b06",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b06",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b07",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b07",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b07",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b08",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b08",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b08",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b09",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b09",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b09",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b10",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b10",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b10",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b11",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b11",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b11",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b12",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b12",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b12",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b13",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b13",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b13",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b14",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b14",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b14",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b15",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b15",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b15",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b16",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b16",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b16",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b17",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b17",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b17",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b18",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b18",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b18",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b19",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b19",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b19",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b20",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b20",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b20",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b21",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b21",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b21",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b22",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b22",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b22",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b23",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b23",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b23",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b24",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b24",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b24",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b25",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b25",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b25",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b26",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b26",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b26",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b27",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b27",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b27",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b28",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b28",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b28",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem.b29",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem.b29",
+    symlink_target: "/vendor/firmware_mnt/image/modem.b29",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_modem_pr",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/modem_pr",
+    symlink_target: "/vendor/firmware_mnt/image/modem_pr",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_wlanmdsp.mbn",
+    device_specific: true,
+    installed_location: "firmware/qcom/sdm710/pyxis/wlanmdsp.mbn",
+    symlink_target: "/vendor/firmware_mnt/image/wlanmdsp.mbn",
+}
+
 genrule {
     name: "gen_firmware_pyxis_ipa_fws.mbn",
     tools: ["pil-squasher"],
@@ -102,11 +367,45 @@ phony {
     required: [
         "symlink_firmware_pyxis",
         "symlink_firmware_pyxis_ipa_fws.mbn",
+        "symlink_firmware_pyxis_mba.mbn",
+        "symlink_firmware_pyxis_modem.b00",
+        "symlink_firmware_pyxis_modem.b01",
+        "symlink_firmware_pyxis_modem.b02",
+        "symlink_firmware_pyxis_modem.b03",
+        "symlink_firmware_pyxis_modem.b04",
+        "symlink_firmware_pyxis_modem.b05",
+        "symlink_firmware_pyxis_modem.b06",
+        "symlink_firmware_pyxis_modem.b07",
+        "symlink_firmware_pyxis_modem.b08",
+        "symlink_firmware_pyxis_modem.b09",
+        "symlink_firmware_pyxis_modem.b10",
+        "symlink_firmware_pyxis_modem.b11",
+        "symlink_firmware_pyxis_modem.b12",
+        "symlink_firmware_pyxis_modem.b13",
+        "symlink_firmware_pyxis_modem.b14",
+        "symlink_firmware_pyxis_modem.b15",
+        "symlink_firmware_pyxis_modem.b16",
+        "symlink_firmware_pyxis_modem.b17",
+        "symlink_firmware_pyxis_modem.b18",
+        "symlink_firmware_pyxis_modem.b19",
+        "symlink_firmware_pyxis_modem.b20",
+        "symlink_firmware_pyxis_modem.b21",
+        "symlink_firmware_pyxis_modem.b22",
+        "symlink_firmware_pyxis_modem.b23",
+        "symlink_firmware_pyxis_modem.b24",
+        "symlink_firmware_pyxis_modem.b25",
+        "symlink_firmware_pyxis_modem.b26",
+        "symlink_firmware_pyxis_modem.b27",
+        "symlink_firmware_pyxis_modem.b28",
+        "symlink_firmware_pyxis_modem.b29",
+        "symlink_firmware_pyxis_modem.mbn",
+        "symlink_firmware_pyxis_modem_pr",
         "symlink_firmware_pyxis_venus.b00",
         "symlink_firmware_pyxis_venus.b01",
         "symlink_firmware_pyxis_venus.b02",
         "symlink_firmware_pyxis_venus.b03",
         "symlink_firmware_pyxis_venus.b04",
         "symlink_firmware_pyxis_venus.mbn",
+        "symlink_firmware_pyxis_wlanmdsp.mbn",
     ],
 }
