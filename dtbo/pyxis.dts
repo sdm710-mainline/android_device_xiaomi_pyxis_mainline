@@ -1,0 +1,23 @@
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+/*
+ * An empty overlay, only there for the bootloader to match. It boots the
+ * recovery partition only when the recovery DTBO has an entry with this
+ * board's msm-id, board-id and pmic-id. Its libufdt refuses an overlay
+ * without a __fixups__ node.
+ */
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	qcom,msm-id = <360 0>, <393 0>;
+	qcom,board-id = <35 0>;
+	qcom,pmic-id = <0x1001b 0x101011a 0x0 0x0>,
+		       <0x1001b 0x102001a 0x0 0x0>,
+		       <0x1001b 0x201011a 0x0 0x0>;
+
+	__fixups__ {
+	};
+};
