@@ -26,6 +26,7 @@ TARGET_SCREEN_DENSITY := 440
 TARGET_BOARD_FASTBOOT_INFO_FILE := $(DEVICE_PATH)/misc/fastboot-info.txt
 
 # Kernel
+BOARD_KERNEL_IMAGE_NAME := Image.gz
 TARGET_DTB_LIST_WILDCARD := \
     qcom/sdm710-xiaomi-pyxis \
     qcom/sdm710-xiaomi-vela
