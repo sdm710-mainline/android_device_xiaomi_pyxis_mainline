@@ -10,6 +10,22 @@ install_symlink {
     symlink_target: "/odm/firmware/qcom/sdm710/pyxis",
 }
 
+// Bluetooth: hci_qca requests the rampatch and NVM for ROM version 0x21.
+// They are on the bluetooth partition, mounted at /vendor/bt_firmware.
+install_symlink {
+    name: "symlink_firmware_pyxis_qca_crbtfw21.tlv",
+    device_specific: true,
+    installed_location: "firmware/qca/crbtfw21.tlv",
+    symlink_target: "/vendor/bt_firmware/image/crbtfw21.tlv",
+}
+
+install_symlink {
+    name: "symlink_firmware_pyxis_qca_crnv21.bin",
+    device_specific: true,
+    installed_location: "firmware/qca/crnv21.bin",
+    symlink_target: "/vendor/bt_firmware/image/crnv21.bin",
+}
+
 install_symlink {
     name: "symlink_firmware_pyxis_venus.mbn",
     device_specific: true,
@@ -400,6 +416,8 @@ phony {
         "symlink_firmware_pyxis_modem.b29",
         "symlink_firmware_pyxis_modem.mbn",
         "symlink_firmware_pyxis_modem_pr",
+        "symlink_firmware_pyxis_qca_crbtfw21.tlv",
+        "symlink_firmware_pyxis_qca_crnv21.bin",
         "symlink_firmware_pyxis_venus.b00",
         "symlink_firmware_pyxis_venus.b01",
         "symlink_firmware_pyxis_venus.b02",
