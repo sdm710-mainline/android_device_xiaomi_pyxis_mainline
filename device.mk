@@ -16,6 +16,16 @@ PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 TARGET_SCREEN_WIDTH := 1080
 TARGET_SCREEN_HEIGHT := 2340
 
+# DSP
+# hexagonrpcd serves the socinfo values that the stock sensor configs
+# match on (hw_platform, soc_id) as the downstream kernel did
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,$(DEVICE_PATH)/socinfo/,$(TARGET_COPY_OUT_VENDOR)/etc/hexagonrpcd-root/socinfo/)
+
+# No CDSP firmware is linked
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.remoteproc.cdsp.ignore=1
+
 # Firmware
 PRODUCT_PACKAGES += \
     all_symlink_firmware_pyxis \
